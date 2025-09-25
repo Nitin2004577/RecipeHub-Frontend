@@ -1,3 +1,5 @@
+import "./globals.css";
+
 export const metadata = {
   title: "RecipeHub",
   description: "Discover and Share Delicious Recipes on RecipeHub",
