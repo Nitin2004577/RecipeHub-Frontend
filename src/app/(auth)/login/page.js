@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import React from "react";
 import { REGISTER_ROUTE } from "@/constants/routes";
 import { HOME_ROUTE } from "@/constants/routes";
@@ -6,19 +6,21 @@ import Link from "next/link";
 import { login } from "@/api/auth";
 import { useForm } from "react-hook-form";
 import { EMAIL_REGEX } from "@/constants/regex";
-import LogoBlack from "@/assets/images/recipehub-black-text.png"
+import LogoBlack from "@/assets/images/recipehub-black-text.png";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 
 const Login = () => {
-
-  const { register, handleSubmit, formState: { errors } } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
 
   const router = useRouter();
 
   const submitForm = async (data) => {
-
     try {
       const res = await login({
         email: data.email,
@@ -31,17 +33,18 @@ const Login = () => {
       console.log(error);
 
       toast.error(error.response?.data, {
-        autoClose: 1200
-      })
-        ;
-
+        autoClose: 1200,
+      });
     }
   };
 
   return (
     <div className="max-w-xl  bg-white  rounded-r-2xl px-10 py-5 flex flex-col justify-center">
       {/* Logo / Title */}
-      <div className="mx-auto ">  <Image src={LogoBlack} width={200} className="object-center" /></div>
+      <div className="mx-auto ">
+        {" "}
+        <Image src={LogoBlack} width={200} className="object-center" />
+      </div>
 
       <h2 className="text-xl font-bold mb-6 text-center">
         Login to <br />
@@ -87,8 +90,9 @@ const Login = () => {
             className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-400"
           />
           <div className="h-1">
-            <p className="text-red-600 text-sm m-1">{errors.password?.message}</p>
-
+            <p className="text-red-600 text-sm m-1">
+              {errors.password?.message}
+            </p>
           </div>
         </div>
         <div className="flex justify-between items-center">
@@ -99,7 +103,10 @@ const Login = () => {
               id="remember"
               className="h-4 w-4 text-orange-600 focus:ring-orange-400 border-gray-300 rounded"
             />
-            <label htmlFor="remember" className="ml-2 block text-sm text-gray-700">
+            <label
+              htmlFor="remember"
+              className="ml-2 block text-sm text-gray-700"
+            >
               Remember me
             </label>
           </div>
@@ -109,9 +116,6 @@ const Login = () => {
               Forgot Password?
             </Link>
           </div>
-
-
-
         </div>
 
         {/* Login Button */}
@@ -134,7 +138,6 @@ const Login = () => {
         </Link>
       </p>
     </div>
-
   );
 };
 export default Login;

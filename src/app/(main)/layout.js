@@ -1,13 +1,13 @@
-import React from 'react'
-import Header from '../../components/Header'
+import React from "react";
+import Header from "../../components/Header";
 
-const MainLayout = ({children}) => {
+const MainLayout = ({ children }) => {
   return (
-   <>
-   {<Header />}
-   {children}
-   </>
-  )
-}
+    <>
+      {<Header />}
+      {children}
+    </>
+  );
+};
 
-export default MainLayout
+export default MainLayout;
