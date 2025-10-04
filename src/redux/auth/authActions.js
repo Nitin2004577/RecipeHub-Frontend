@@ -4,6 +4,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 export const loginUser = createAsyncThunk(
   "auth/login",
   async (data, { rejectWithValue }) => {
+    
     try {
       const response = await login(data);
       localStorage.setItem("authToken", response.data?.authToken);
@@ -18,6 +19,7 @@ export const loginUser = createAsyncThunk(
 export const registerUser = createAsyncThunk(
   "auth/register",
   async (data, { rejectWithValue }) => {
+
     try {
       const response = await signUp(data);
       localStorage.setItem("authToken", response.data?.authToken);

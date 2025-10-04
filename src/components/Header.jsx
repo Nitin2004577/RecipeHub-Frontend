@@ -12,6 +12,7 @@ import Profile from "./ProfilePic";
 import ProfileModal from "./ProfileModal";
 
 const Header = () => {
+  
   const [open, setOpen] = useState(false);
 
   return (

@@ -10,7 +10,9 @@ export const metadata = {
   keywords:
     "Online Recipe, Food, Recipe Sharing, Cooking, Meal Ideas, Recipe Collection, Easy Recipes, Healthy Recipes",
 };
+
 export default function RootLayout({ children }) {
+  
   return (
     <html lang="en">
       <body>

@@ -26,6 +26,7 @@ const Register = () => {
   const router = useRouter();
   const { user, error, loading } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
+
   const submitForm = (data) => {
     dispatch(
       registerUser({
@@ -47,6 +48,7 @@ const Register = () => {
       router.push(HOME_ROUTE);
     }
   }, [user, router, error]);
+  
   return (
     <div className="max-w-xl  bg-white  rounded-r-2xl px-10 py-5 flex flex-col justify-center">
       {/* Logo */}

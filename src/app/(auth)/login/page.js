@@ -13,6 +13,7 @@ import PasswordInput from "../_components/PasswordInput";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "@/redux/auth/authActions";
 import Button from "@/components/Button";
+
 const Login = () => {
   const {
     register,
@@ -35,10 +36,12 @@ const Login = () => {
         autoClose: 1200,
       });
     }
+
     if (user) {
       router.push(HOME_ROUTE);
     }
   }, [user, router, error]);
+
   return (
     <div className="max-w-xl  bg-white  rounded-r-2xl px-10 py-5 flex flex-col justify-center">
       {/* Logo / Title */}
@@ -122,7 +125,6 @@ const Login = () => {
 
         {/* Login Button */}
         <Button loading={loading} label="Login" />
-
       </form>
 
       {/* Register */}
@@ -138,4 +140,5 @@ const Login = () => {
     </div>
   );
 };
+
 export default Login;
