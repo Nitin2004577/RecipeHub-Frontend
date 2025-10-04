@@ -1,22 +1,52 @@
 "use client";
-import { LOGIN_ROUTE } from "@/constants/routes";
+import { HOME_ROUTE, LOGIN_ROUTE } from "@/constants/routes";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
-import React from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import LogoBlack from "@/assets/images/recipehub-black-text.png";
 import { EMAIL_REGEX } from "@/constants/regex";
+import PasswordInput from "../_components/PasswordInput";
+import { useRouter } from "next/navigation";
+import { signUp } from "@/api/auth.js";
+import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
+import { registerUser } from "@/redux/auth/authActions";
+import Button from "@/components/Button";
 
 const Register = () => {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm();
 
+  const password = watch("password");
+  const router = useRouter();
+  const { user, error, loading } = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
   const submitForm = (data) => {
-    console.log(data);
+    dispatch(
+      registerUser({
+        fullName: data.fullName,
+        email: data.email,
+        password: data.password,
+        confirmPassword: data.confirmPassword,
+      })
+    );
   };
+
+  useEffect(() => {
+    if (error) {
+      toast.error(error, {
+        autoClose: 1200,
+      });
+    }
+    if (user) {
+      router.push(HOME_ROUTE);
+    }
+  }, [user, router, error]);
   return (
     <div className="max-w-xl  bg-white  rounded-r-2xl px-10 py-5 flex flex-col justify-center">
       {/* Logo */}
@@ -65,9 +95,7 @@ const Register = () => {
 
         <div>
           <label className="block mb-1 font-semibold">Password</label>
-          <input
-            type="password"
-            placeholder="********"
+          <PasswordInput
             {...register("password", {
               required: "Password is required.",
               minLength: {
@@ -86,17 +114,17 @@ const Register = () => {
 
         <div>
           <label className="block mb-1 font-semibold">Confirm Password</label>
-          <input
-            type="password"
-            placeholder="********"
+          <PasswordInput
+            id="Confirm Password"
             {...register("confirmPassword", {
               required: "Confirm Password is required.",
               minLength: {
                 value: 6,
                 message: "Password length must be greater than 6.",
               },
+              validate: (value) =>
+                value === password || "Password do not match!",
             })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-400"
           />
           <div className="h-1">
             <p className="text-red-600 text-sm m-1">
@@ -112,25 +140,20 @@ const Register = () => {
           />
           <label
             htmlFor="remember"
-            className="ml-2 block text-sm text-gray-700"
+            className="ml-2 block text-sm text-gray-700 outline-none"
           >
             I accept the
             <span>
               <Link
                 href="#"
-                className="text-blue-400 font-semibold hover:underline"
+                className="text-blue-400 font-semibold hover:underline ml-2"
               >
                 Terms and Conditions
               </Link>
             </span>
           </label>
         </div>
-        <button
-          type="submit"
-          className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 rounded-md"
-        >
-          Sign Up
-        </button>
+        <Button loading={loading} label="Sign Up" />
       </form>
 
       <p className="mt-4 text-sm">
