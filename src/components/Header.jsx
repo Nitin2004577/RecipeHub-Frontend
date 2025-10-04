@@ -8,10 +8,11 @@ import { faPenToSquare, faBars } from "@fortawesome/free-solid-svg-icons";
 import Logo from "./Logo";
 import NavMenu from "./NavMenu";
 import SearchBar from "./SearchBar";
-import Profile from "./Profile";
+import Profile from "./ProfilePic";
 import ProfileModal from "./ProfileModal";
 
 const Header = () => {
+  
   const [open, setOpen] = useState(false);
 
   return (
