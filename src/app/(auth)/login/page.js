@@ -1,15 +1,18 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import { REGISTER_ROUTE } from "@/constants/routes";
 import { HOME_ROUTE } from "@/constants/routes";
 import Link from "next/link";
-import { login } from "@/api/auth";
 import { useForm } from "react-hook-form";
 import { EMAIL_REGEX } from "@/constants/regex";
 import LogoBlack from "@/assets/images/recipehub-black-text.png";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
+import PasswordInput from "../_components/PasswordInput";
+import { useDispatch, useSelector } from "react-redux";
+import { loginUser } from "@/redux/auth/authActions";
+import Button from "@/components/Button";
 
 const Login = () => {
   const {
@@ -20,30 +23,36 @@ const Login = () => {
 
   const router = useRouter();
 
-  const submitForm = async (data) => {
-    try {
-      const res = await login({
-        email: data.email,
-        password: data.password,
-      });
-      console.log(res);
-      localStorage.setItem("authToken", res.data?.authToken);
-      router.push(HOME_ROUTE);
-    } catch (error) {
-      console.log(error);
+  const dispatch = useDispatch();
+  const { user, error, loading } = useSelector((state) => state.auth);
 
-      toast.error(error.response?.data, {
+  const submitForm = async (data) => {
+    dispatch(loginUser(data));
+  };
+
+  useEffect(() => {
+    if (error) {
+      toast.error(error, {
         autoClose: 1200,
       });
     }
-  };
+
+    if (user) {
+      router.push(HOME_ROUTE);
+    }
+  }, [user, router, error]);
 
   return (
     <div className="max-w-xl  bg-white  rounded-r-2xl px-10 py-5 flex flex-col justify-center">
       {/* Logo / Title */}
       <div className="mx-auto ">
         {" "}
-        <Image src={LogoBlack} width={200} className="object-center" />
+        <Image
+          src={LogoBlack}
+          width={200}
+          alt="RecipeHub Logo"
+          className="object-center select-none"
+        />
       </div>
 
       <h2 className="text-xl font-bold mb-6 text-center">
@@ -76,10 +85,7 @@ const Login = () => {
         {/* Password */}
         <div>
           <label className="block mb-1 font-semibold">Password</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="********"
+          <PasswordInput
             {...register("password", {
               required: "Password is required.",
               minLength: {
@@ -87,7 +93,6 @@ const Login = () => {
                 message: "Password length must be greater than 6.",
               },
             })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-400"
           />
           <div className="h-1">
             <p className="text-red-600 text-sm m-1">
@@ -119,12 +124,7 @@ const Login = () => {
         </div>
 
         {/* Login Button */}
-        <button
-          type="submit"
-          className="w-full bg-orange-500 hover:bg-orange-600 active:bg-orange-700 transition-all  text-white font-bold py-2 rounded-md"
-        >
-          Login
-        </button>
+        <Button loading={loading} label="Login" />
       </form>
 
       {/* Register */}
@@ -140,4 +140,5 @@ const Login = () => {
     </div>
   );
 };
+
 export default Login;

@@ -1,12 +1,16 @@
 import { LOGIN_ROUTE } from "@/constants/routes";
 import React from "react";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { logout } from "@/redux/auth/authSlice";
 
 const ProfileModal = () => {
   const router = useRouter();
 
-  const logout = () => {
-    localStorage.removeItem("authToken");
+  const dispatch = useDispatch();
+
+  const logoutUser = () => {
+    dispatch(logout());
     router.push(LOGIN_ROUTE);
   };
 
@@ -20,7 +24,7 @@ const ProfileModal = () => {
         </li>
         <li>
           <button
-            onClick={logout}
+            onClick={logoutUser}
             className="block px-5 py-5 text-md w-full text-left text-gray-700 font-medium cursor-pointer  hover:bg-orange-100 hover:text-orange-700 transition-colors duration-200"
           >
             Logout

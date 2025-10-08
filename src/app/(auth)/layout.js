@@ -12,7 +12,7 @@ const AuthLayout = ({ children }) => {
             src={loginSignupImage}
             alt="Delicious Food"
             fill
-            className="object-cover rounded-l-xl"
+            className="object-cover rounded-l-xl select-none"
           />
         </div>
         {/* Form / children */}
