@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useState } from "react";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -12,9 +12,27 @@ import Profile from "./ProfilePic";
 import ProfileModal from "./ProfileModal";
 
 const Header = () => {
-  
-  const [open, setOpen] = useState(false);
 
+  const [open, setOpen] = useState(null);
+
+  //use ref to close modal 
+  const modalRef = useRef(false)
+
+  useEffect(() => {
+    if (open) {
+      document.addEventListener("click", handleModalClose);
+    }
+    return () => {
+      document.removeEventListener("click", handleModalClose);
+    }
+  }, [open])
+
+  // function to hadnle the closing of the modal
+  const handleModalClose = (e) => {
+    if (modalRef.current && !modalRef.current.contains(e.target)) {
+      setOpen(false);
+    }
+  }
   return (
     <header className="shadow-lg">
       <div className="bg-white container mx-auto   flex items-center justify-between px-4 py-3 sm:px-8">
@@ -51,7 +69,9 @@ const Header = () => {
               >
                 <Profile />
               </button>
-              {open && <ProfileModal />}
+              <div ref={modalRef}>
+                {open && <ProfileModal />}
+              </div>
             </div>
           </div>
         </div>

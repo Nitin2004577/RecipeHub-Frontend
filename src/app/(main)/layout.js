@@ -11,7 +11,8 @@ const MainLayout = ({ children }) => {
   return (
     <>
       {isAuthenticated && <Header />}
-      {children}
+      <div className="container mx-auto"> {children}</div>
+
     </>
   );
 };

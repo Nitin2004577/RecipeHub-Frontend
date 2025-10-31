@@ -1,15 +1,17 @@
 import React from "react";
 import Image from "next/image";
+import { useSelector } from "react-redux";
 
 const Profile = () => {
+  const { user } = useSelector((state) => state.auth)
   return (
     <>
       <Image
-        src="/default-user.png"
+        src={user.profileImage.url}
         alt="User"
-        width={45}
+        width={40}
         height={40}
-        className="rounded-full border-2 border-black cursor-pointer"
+        className="rounded-full w-10 h-10 border-2 p-[1.5] border-black cursor-pointer object-center object-cover"
       />
     </>
   );
