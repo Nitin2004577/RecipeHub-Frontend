@@ -1,13 +1,13 @@
 import React from "react";
 import Image from "next/image";
 import { useSelector } from "react-redux";
-
+import defaultProfilePic from "@/assets/images/default-user-pic.png"
 const Profile = () => {
   const { user } = useSelector((state) => state.auth)
   return (
     <>
       <Image
-        src={user.profileImage.url}
+        src={user?.profileImage?.url ||defaultProfilePic }
         alt="User"
         width={40}
         height={40}

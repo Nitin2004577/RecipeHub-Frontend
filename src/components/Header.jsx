@@ -45,7 +45,6 @@ const Header = () => {
         </div>
 
         <Logo />
-        <SearchBar />
 
         {/* <!-- Profile Icon --> */}
         <div className="flex items-center sm:hidden">
