@@ -5,3 +5,4 @@ export const RECIPE_ROUTE = "/recipes";
 export const ABOUT_ROUTE = "/about";
 export const FAVOURITE_ROUTE = "/favourites";
 export const PROFILE_ROUTE = "/profile";
+export const CREATE_RECIPES = "/create-recipes"

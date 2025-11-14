@@ -7,9 +7,12 @@ import { faPenToSquare, faBars } from "@fortawesome/free-solid-svg-icons";
 
 import Logo from "./Logo";
 import NavMenu from "./NavMenu";
+
 import SearchBar from "./SearchBar";
 import Profile from "./ProfilePic";
 import ProfileModal from "./ProfileModal";
+import { CREATE_RECIPES } from "@/constants/routes";
+import Link from "next/link";
 
 const Header = () => {
 
@@ -56,10 +59,12 @@ const Header = () => {
           <NavMenu />
 
           <div className="flex items-center gap-4">
+            <Link href={CREATE_RECIPES}>
             <FontAwesomeIcon
               icon={faPenToSquare}
-              className="text-2xl hover:text-orange-500"
-            />
+              className="text-2xl hover:text-orange-500 cursor-pointer"
+            /></Link>
+            
 
             <div className="relative">
               <button
