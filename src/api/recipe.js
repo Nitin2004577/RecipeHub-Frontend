@@ -1,5 +1,3 @@
-import config from "@/config"
-import axios from "axios"
 import api from "./api";
 
 async function getTopRecipes() {
@@ -10,4 +8,14 @@ async function getTopRecipes() {
 async function getAllRecipes() {
     return await api.get("/api/recipe/")
 }
-export { getTopRecipes, getAllRecipes };
+
+//create recipes
+async function createRecipes(formData) {
+    return await api.post("/api/recipe", formData, {
+        headers: {
+            "Content-Type": "multipart/form-data",
+        },
+    });
+}
+
+export { getTopRecipes, getAllRecipes, createRecipes };
