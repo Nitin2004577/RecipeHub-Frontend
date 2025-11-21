@@ -3,7 +3,7 @@ import storage from "redux-persist/lib/storage";
 import persistReducer from "redux-persist/es/persistReducer";
 import rootReducer from "./rootReducer";
 import persistStore from "redux-persist/es/persistStore";
-import { PERSIST } from "redux-persist";
+import { PERSIST, PAUSE, PURGE, REGISTER, REHYDRATE, FLUSH } from "redux-persist";
 
 
 const persistConfig = {
@@ -19,7 +19,7 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
-        ignoreActions: [PERSIST],
+         ignoreActions: [PERSIST,REHYDRATE, PURGE, REGISTER, FLUSH, PAUSE],
       },
     }),
 });

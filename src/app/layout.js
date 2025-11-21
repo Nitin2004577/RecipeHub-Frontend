@@ -1,8 +1,9 @@
-import { ToastContainer } from "react-toastify";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-
 import "./globals.css";
+import "@fortawesome/fontawesome-svg-core/styles.css";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import AppProvider from "@/redux/provider";
+import RootClient from "@/components/RootClient";
 
 export const metadata = {
   title: "RecipeHub",
@@ -12,13 +13,11 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  
   return (
     <html lang="en">
       <body>
         <AppProvider>
-          {children}
-
+          <RootClient>{children}</RootClient>
           <ToastContainer />
         </AppProvider>
       </body>

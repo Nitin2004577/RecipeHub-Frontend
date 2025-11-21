@@ -1,17 +1,32 @@
-"use client";
-import React from "react";
-import { Provider } from "react-redux";
-import { persistor, store } from "./store";
-import { PersistGate } from "redux-persist/integration/react";
+'use client'
 
-const AppProvider = ({ children }) => {
+import React, { useState, useEffect } from "react";
+import { Provider } from "react-redux";
+import { store, persistor } from "./store";
+
+// Safe fallback gate that ignores props if undefined
+function FallbackGate(props) {
+  return <>{props?.children || null}</>;
+}
+
+export default function AppProvider({ children }) {
+  const [Gate, setGate] = useState(() => FallbackGate);
+
+  useEffect(() => {
+    import("redux-persist/integration/react").then((mod) => {
+      if (mod?.PersistGate) {
+        setGate(() => mod.PersistGate);
+      }
+    });
+  }, []);
+
+  const GateComp = Gate;
+
   return (
     <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
+      <GateComp persistor={persistor} loading={null}>
         {children}
-      </PersistGate>
+      </GateComp>
     </Provider>
   );
-};
-
-export default AppProvider;
+}
