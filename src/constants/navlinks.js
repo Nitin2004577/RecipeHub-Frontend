@@ -1,4 +1,4 @@
-import { ABOUT_ROUTE, HOME_ROUTE, RECIPE_ROUTE } from "./routes";
+import { ABOUT_ROUTE, CREATE_RECIPES, HOME_ROUTE, RECIPE_ROUTE } from "./routes";
 
 const navlinks = [
   {
