@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Provider } from "react-redux";
 import { store, persistor } from "./store";
+import { setAutoLogout } from "@/utils/autoLogout"; // import the helper
 
 // Safe fallback gate that ignores props if undefined
 function FallbackGate(props) {
@@ -18,6 +19,12 @@ export default function AppProvider({ children }) {
         setGate(() => mod.PersistGate);
       }
     });
+
+    // Check JWT on initial load
+    const token = localStorage.getItem("authToken");
+    if (token) {
+      setAutoLogout(token);
+    }
   }, []);
 
   const GateComp = Gate;

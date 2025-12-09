@@ -1,13 +1,16 @@
-import { LOGIN_ROUTE } from "@/constants/routes";
+import { LOGIN_ROUTE, PROFILE_ROUTE } from "@/constants/routes";
 import React from "react";
 import { useRouter } from "next/navigation";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "@/redux/auth/authSlice";
+import Link from "next/link";
 
 const ProfileModal = () => {
   const router = useRouter();
 
   const dispatch = useDispatch();
+
+  const {user} = useSelector((state)=>state.auth)
 
   const logoutUser = () => {
     dispatch(logout());
@@ -19,7 +22,7 @@ const ProfileModal = () => {
       <ul className="">
         <li>
           <button className="block px-5 py-5 border-b-1 border-gray-300 text-md w-full text-left cursor-pointer text-gray-700 font-medium hover:bg-orange-50 hover:text-orange-600 transition-colors duration-200">
-            View Profile
+           <Link href={PROFILE_ROUTE(user._id)}>View Profile</Link>
           </button>
         </li>
         <li>
