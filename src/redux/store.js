@@ -1,15 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
 import storage from "redux-persist/lib/storage";
-import persistReducer from "redux-persist/es/persistReducer";
+import { persistReducer, persistStore } from "redux-persist";
 import rootReducer from "./rootReducer";
-import persistStore from "redux-persist/es/persistStore";
-import { PERSIST, PAUSE, PURGE, REGISTER, REHYDRATE, FLUSH } from "redux-persist";
-
+import { PERSIST, REHYDRATE, FLUSH, PAUSE, PURGE, REGISTER } from "redux-persist";
 
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["auth"],
+  whitelist: ["auth"], 
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
@@ -19,7 +17,7 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
-         ignoreActions: [PERSIST,REHYDRATE, PURGE, REGISTER, FLUSH, PAUSE],
+        ignoreActions: [PERSIST, REHYDRATE, FLUSH, PAUSE, PURGE, REGISTER],
       },
     }),
 });

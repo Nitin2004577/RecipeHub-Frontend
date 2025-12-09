@@ -1,20 +1,20 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { loginUser, registerUser } from "./authActions";
-import { REHYDRATE } from "redux-persist";
+import { loginUser, registerUser, updateUserData } from "./authActions";
+
+const initialState = {
+  user: null,
+  loading: false,
+  error: null,
+};
 
 const authSlice = createSlice({
   name: "auth",
-  initialState: {
-    user: null,
-    loading: false,
-    error: null,
-  },
+  initialState,
   reducers: {
     logout: (state) => {
       state.user = null;
       state.loading = false;
       localStorage.removeItem("authToken");
-      // Clear persisted data fully
       if (typeof window !== "undefined") {
         localStorage.removeItem("persist:root");
       }
@@ -25,6 +25,7 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      // Login
       .addCase(loginUser.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -37,6 +38,7 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
+      // Register
       .addCase(registerUser.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -49,13 +51,18 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      // Makes sure rehydration always resets loading
-      .addCase(REHYDRATE, (state, action) => {
-        return {
-          ...state,
-          loading: false,
-          error: null,
-        };
+      // Update
+      .addCase(updateUserData.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateUserData.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = { ...state.user, ...action.payload };
+      })
+      .addCase(updateUserData.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       });
   },
 });
